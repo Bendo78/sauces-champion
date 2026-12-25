@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Sauces pour un champion</title>
+<meta name="claude:search" content="Jeu télévisé maison en français : dix sauces piquantes, vingt questions de culture générale à indices, de 4 points à 1 point, plus dures à partir de la onzième. Un animateur lance le chrono, le candidat buzze, puis on valide la réponse. Décor de rideaux rouges et de flammes, questions et sauces modifiables. Quiz piquant, soirée entre amis, hot sauce challenge.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#5c0a12;--deep:#22040a;--ink:#fff3e6;--panel:#1b0509;--pink:#fff3e6;--hot:#ff4b1f;--hotink:#1b0509;--lamp:#ffb03a;--off:#420810;--tf:Anton,Impact,sans-serif;--ts:normal;--tt:uppercase;--tw:400;--r:4px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+#set{position:fixed;inset:0;z-index:-1}
+#set svg{width:100%;height:100%;display:block}
+#app{min-height:100%;display:grid;grid-template-rows:auto 1fr auto}
+header{display:flex;align-items:center;gap:10px;padding:14px max(16px,3vw)}
+header b{font:var(--ts) var(--tw) 22px/1 var(--tf);text-transform:var(--tt);margin-right:auto}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:var(--r);padding:8px 18px;font-weight:700;background:var(--off);color:var(--ink)}
+button:hover{filter:brightness(1.12)}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.go{background:var(--hot);color:var(--hotink);font-size:clamp(20px,2vw,28px);padding:14px 34px;box-shadow:0 6px 0 #0005}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #0005}
+main{display:grid;place-items:center;padding:8px max(16px,4vw);text-align:center}
+main>*{width:100%;max-width:1180px}
+h1,h2,.big{font:var(--ts) var(--tw) 1em/1 var(--tf);text-transform:var(--tt);margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,min(9.4vw,15.5vh),150px);line-height:.92;text-shadow:0 .05em 0 #0004}
+h2{font-size:clamp(34px,5.4vw,76px)}
+p{margin:.7em auto;max-width:60ch;font-size:clamp(17px,1.6vw,22px)}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:18px}
+.row label{font-weight:700}
+input,textarea,select{background:var(--panel);color:var(--pink);border:2px solid transparent;border-radius:min(var(--r),14px);padding:10px 14px;min-height:44px;font-size:17px}
+#nom{width:220px;font-weight:700;text-align:center}
+/* rampe de bouteilles */
+#rail{display:flex;justify-content:center;align-items:flex-end;gap:clamp(2px,1vw,16px);padding:10px max(12px,3vw) 16px}
+#rail div{flex:0 1 46px;text-align:center;opacity:.5;transition:.4s}
+#rail svg{width:100%;display:block;max-height:9vh}
+#rail .now{opacity:1;transform:translateY(-8px) scale(1.18)}
+#rail .done{opacity:1}
+#rail span{display:block;font-weight:700;font-size:15px;min-height:1.45em;color:#22040a}
+.home #rail{padding-bottom:3vh}
+.home #rail div{opacity:1;flex-basis:96px}
+.home #rail svg{max-height:30vh}
+.home #rail span,.fin #rail{display:none}
+.home #rail .now{transform:none}
+#nom{background:#fff3e6;color:#1b0509}
+/* présentation sauce */
+.sauce{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:center;gap:4vw;text-align:left}
+.sauce svg{height:min(54vh,520px);width:100%;animation:drop .7s cubic-bezier(.2,1.3,.4,1)}
+.sauce p{margin-left:0}.sauce .row{justify-content:flex-start}
+.heat{display:flex;gap:5px;margin:12px 0;max-width:460px}
+.heat i{flex:1;height:22px;background:var(--off);border-radius:4px}
+.compo{margin:.3em 0 0}.shu{font-size:clamp(18px,1.8vw,24px);font-weight:600;margin-top:12px}.shu b{font:400 clamp(40px,6.4vw,88px)/1 var(--tf);color:var(--lamp);font-variant-numeric:tabular-nums}
+.force{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px;font-weight:600;font-size:clamp(17px,1.7vw,23px)}.force b{background:var(--ink);color:var(--deep);font:400 clamp(22px,2.4vw,32px)/1 var(--tf);text-transform:uppercase;padding:7px 12px;border-radius:4px}
+.heat i.on{background:var(--hot)}
+@keyframes drop{from{transform:translateY(-60px);opacity:0}}
+/* question */
+.q{display:grid;grid-template-columns:clamp(74px,12vw,150px) minmax(0,1fr);gap:clamp(12px,2.4vw,32px);align-items:stretch;text-align:left}
+.tower{display:grid;gap:8px;grid-template-rows:repeat(4,1fr)}
+.tower div{position:relative;overflow:hidden;border-radius:min(var(--r),18px);background:var(--off);display:grid;place-items:center;font:var(--ts) var(--tw) clamp(34px,6vw,76px)/1 var(--tf);min-height:72px;color:var(--ink)}
+.tower i{position:absolute;inset:0;background:var(--hot);transform-origin:bottom;transform:scaleY(0)}
+.tower span{position:relative}
+.tower .cur{outline:4px solid var(--lamp);color:var(--hotink)}
+.tower .gone{opacity:.35}
+.card{background:var(--panel);color:var(--pink);border-radius:var(--r);padding:clamp(18px,3vw,42px);min-height:min(44vh,460px);display:flex;flex-direction:column}
+.card h3{margin:0 0 12px;font-size:19px;color:var(--hot)}
+.card ol{list-style:none;margin:0;padding:0;font-weight:600;font-size:clamp(20px,2.5vw,33px);line-height:1.24}
+.card li{margin-bottom:.55em;opacity:.62;font-size:.82em}
+.card li:last-child{opacity:1;font-size:1em;animation:in .35s}
+@keyframes in{from{transform:translateX(30px);opacity:0}}
+.ans{margin-top:auto;padding-top:14px}
+.ans .big{font-size:clamp(32px,5vw,66px);color:var(--hot)}
+.q+.row{margin-top:20px}
+.pts{font-size:clamp(90px,22vw,270px)!important;line-height:1!important;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3)}}
+.recap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:22px}
+.recap div{background:var(--panel);color:var(--pink);border-radius:min(var(--r),14px);padding:10px 6px;font-size:14px;line-height:1.25;overflow-wrap:break-word}
+.recap .big{display:block;font-size:32px;color:var(--hot);margin-bottom:4px}
+/* réglages */
+dialog{width:min(860px,94vw);max-height:90vh;border:0;border-radius:18px;background:var(--panel);color:var(--pink);padding:0 24px 24px;overflow:auto}
+dialog::backdrop{background:#000a}
+dialog h2{font-size:34px;margin:24px 0 8px}dialog p{font-size:16px;margin:0 0 12px;max-width:none}
+dialog label{display:block;font-weight:700;margin-top:10px;font-size:15px}
+dialog input,dialog textarea,dialog select{display:block;width:100%;border-color:currentColor;margin-top:4px;font-weight:500}
+summary{cursor:pointer;padding:12px 0;font-weight:700;border-top:1px solid;font-size:18px}
+dialog button{background:var(--hot);color:var(--hotink)}
+.bit{position:fixed;top:-20px;width:12px;height:20px;z-index:5;pointer-events:none;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(900deg)}}
+@media(max-width:640px){header{flex-wrap:wrap}header b{flex-basis:100%;font-size:19px}header button{padding:6px 11px;font-size:15px}.sauce{grid-template-columns:90px minmax(0,1fr)}.sauce svg{height:260px}.q{grid-template-columns:58px minmax(0,1fr)}.tower div{min-height:56px}.go{padding:12px 22px}.recap{grid-template-columns:repeat(2,minmax(0,1fr))}#rail span{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bit{display:none}}
+</style></head><body>
+<div id="set" aria-hidden="true">
+<svg id="s-feu" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+<defs><radialGradient id="f1" cy=".9" r=".9"><stop stop-color="#d32a14"/><stop offset=".5" stop-color="#6d0c14"/><stop offset="1" stop-color="#22040a"/></radialGradient><linearGradient id="f2"><stop stop-color="#1a0307"/><stop offset=".5" stop-color="#7a0f1a"/><stop offset="1" stop-color="#1a0307"/></linearGradient><linearGradient id="f3" x2="0" y2="1"><stop stop-color="#ff5a1f"/><stop offset="1" stop-color="#ffb03a"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#f1)"/>
+<g fill="url(#f2)"><path d="M0 0h90q10 450-30 900H0zM90 0h80q0 420-70 900H60Q100 450 90 0zM170 0h70q-20 380-110 900h-30Q170 420 170 0z"/><path transform="matrix(-1 0 0 1 1600 0)" d="M0 0h90q10 450-30 900H0zM90 0h80q0 420-70 900H60Q100 450 90 0zM170 0h70q-20 380-110 900h-30Q170 420 170 0z"/></g>
+<path fill="#9c1512" d="M0 900V700q60 50 90-60 50 70 40 130 80-30 70-170 90 90 70 200 70-30 90-120 60 80 40 150 90-40 90-190 90 110 60 220 80-30 100-150 60 90 50 170 90-20 100-190 80 110 50 210 80-40 90-150 70 90 50 150 90-20 90-180 80 90 60 190 70-20 80-120 60 70 60 130 80-30 90-170 40 60 40 100v210z"/>
+<path fill="url(#f3)" d="M0 900v-90q50 20 70-50 50 50 40 90 80-10 90-110 60 60 50 120 90 0 110-90 50 50 40 90 100 0 120-120 60 70 40 125 90 0 110-90 50 50 40 90 100-10 110-120 60 60 50 120 90 0 110-90 50 50 40 90 100 0 120-120 60 70 40 125 90 0 110-90 40 50 40 80 70-10 80-80 50 40 50 90v45z"/>
+<g fill="#ffb03a"><circle cx="330" cy="420" r="4"/><circle cx="470" cy="250" r="3"/><circle cx="640" cy="520" r="5"/><circle cx="900" cy="330" r="3"/><circle cx="1080" cy="480" r="5"/><circle cx="1230" cy="230" r="4"/><circle cx="1290" cy="560" r="3"/></g></svg>
+</div>
+<div id="app"><header><b id="score"></b><button id="son"></button><button id="reg">Réglages</button><button id="plein">Plein écran</button></header><main id="m" aria-live="polite"></main><div id="rail"></div></div>
+<dialog id="dlg"></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),root=document.documentElement,
+esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+// ---------- CONTENU ----------
+// 10 sauces, de la plus douce à la plus forte. Deux questions par sauce.
+// n nom, i composition, u unités Scoville annoncées par la marque
+const SAUCES=[
+{n:'Le Doute',i:'Mirabelle et poivre du Sichuan',u:0},
+{n:'Le Frisson',i:'Poblano et tomatillo',u:2500},
+{n:'Le Courage',i:'Fruits rouges et jalapeño',u:30000},
+{n:'L’Orgueil',i:'Rhubarbe et Madame Jeannette',u:40000},
+{n:'Le Mensonge',i:'Pomme et amarillo',u:50000},
+{n:'La Panique',i:'Figue et habanero',u:100000},
+{n:'Le Déni',i:'Poire et habanero',u:175000},
+{n:'La Rédemption',i:'Fraise et bhut jolokia',u:250000},
+{n:'L’Abandon',i:'Cerise et scorpion',u:800000},
+{n:'Dernière Soirée',i:'Carolina Reaper, Chocolate Bhutlah et Trinidad Moruga Scorpion',u:1500000}];
+// 20 questions : t thème, r réponse, l fausse réponse du joker, c indices de 4 points à 1 point. Les 10 dernières sont plus dures.
+const DEF=[
+{t:'Monument',r:'Le Colisée',l:'Le Panthéon',c:['Mon vrai nom est l’amphithéâtre Flavien.','Lancé par Vespasien, j’ai été inauguré par son fils Titus en l’an 80.','J’accueillais environ 50 000 spectateurs, et l’entrée était gratuite.','À Rome, les gladiateurs combattaient dans mon arène.']},
+{t:'Animal',r:'L’ornithorynque',l:'L’échidné',c:['Quand les savants européens m’ont découvert, certains ont cru à un canular.','Chez moi, le mâle porte un éperon venimeux aux pattes arrière.','Je suis un mammifère, mais je ponds des œufs.','Australien, j’ai un bec de canard et une queue de castor.']},
+{t:'Cinéma',r:'Louis de Funès',l:'Bourvil',c:['Né à Courbevoie en 1914 de parents espagnols, j’ai longtemps été pianiste de bar.','J’ai reçu un César d’honneur en 1980.','À l’écran, j’ai été chef d’orchestre, critique gastronomique et faux rabbin.','Je suis le plus célèbre gendarme de Saint-Tropez.']},
+{t:'Sport',r:'Le Tour de France',l:'Paris-Roubaix',c:['Je suis né en 1903 pour faire vendre un journal, L’Auto.','Maurice Garin a été mon premier vainqueur.','Chez moi, le meilleur grimpeur porte des pois.','Chaque été, on se bat sur mes routes pour un maillot jaune.']},
+{t:'Littérature',r:'Le Petit Prince',l:'Alice au pays des merveilles',c:['J’ai été publié pour la première fois à New York, en 1943.','Je suis l’un des livres les plus traduits au monde.','On y croise un roi, un vaniteux, un buveur et un allumeur de réverbères.','Mon héros a une rose, un ami renard, et réclame le dessin d’un mouton.']},
+{t:'Sciences',r:'Marie Curie',l:'Rosalind Franklin',c:['Née à Varsovie en 1867, j’ai d’abord étudié dans une université clandestine.','J’ai donné à un élément chimique le nom de mon pays natal.','Je suis la première personne à avoir reçu deux prix Nobel.','Avec mon mari Pierre, j’ai découvert le radium.']},
+{t:'Histoire',r:'Napoléon Bonaparte',l:'Louis XIV',c:['Dans ma jeunesse, j’ai écrit un court roman d’amour, Clisson et Eugénie.','En 1803, j’ai vendu la Louisiane aux États-Unis.','J’ai fait rédiger le Code civil.','Vainqueur à Austerlitz, j’ai tout perdu à Waterloo.']},
+{t:'Musique',r:'Daft Punk',l:'Justice',c:['Notre nom vient d’une critique peu flatteuse d’un journal musical britannique.','Avant cela, nous jouions dans un groupe de rock nommé Darlin’.','Nous avons signé la musique du film Tron : L’Héritage.','Duo français casqué, nous avons fait danser le monde avec Get Lucky.']},
+{t:'Pays',r:'L’Islande',l:'La Norvège',c:['Mon parlement, fondé en 930, est l’un des plus anciens du monde.','Chez moi, le nom de famille vient en général du prénom du père ou de la mère.','Je suis posée à cheval entre deux plaques tectoniques.','Terre de geysers et de volcans, j’ai pour capitale Reykjavik.']},
+{t:'Gastronomie',r:'Le piment',l:'Le gingembre',c:['Botaniquement, je suis une baie, cousine de la tomate.','Je viens d’Amérique, et l’Europe m’a découvert après Christophe Colomb.','En 1912, le pharmacien Wilbur Scoville a inventé une échelle rien que pour moi.','D’Espelette ou de Cayenne, je suis la raison pour laquelle tu pleures en ce moment.']},
+{t:'Capitale',r:'Oulan-Bator',l:'Astana',c:['Longtemps nomade, j’ai changé d’emplacement plus de vingt fois.','Mon nom signifie « héros rouge ».','On me cite souvent comme la capitale la plus froide du monde.','Près d’un Mongol sur deux vit chez moi.']},
+{t:'Élément chimique',r:'Le mercure',l:'Le plomb',c:['Mon symbole vient d’un nom ancien qui signifie « argent liquide ».','J’ai empoisonné des générations de chapeliers.','Je partage mon nom avec un dieu romain.','Métal liquide à température ambiante, j’ai longtemps rempli les thermomètres.']},
+{t:'Peinture',r:'Le Caravage',l:'Le Titien',c:['Je suis mort à Porto Ercole en 1610, alors que j’espérais la grâce du pape.','Quatre ans plus tôt, j’avais tué un homme à Rome.','Mon prénom est Michelangelo, mais je ne suis pas Michel-Ange.','Maître du clair-obscur, j’ai peint La Vocation de saint Matthieu.']},
+{t:'Géographie',r:'Le lac Baïkal',l:'Le lac Ladoga',c:['J’ai environ 25 millions d’années, un record dans ma catégorie.','Un phoque d’eau douce ne vit que chez moi.','Je contiens environ un cinquième de l’eau douce liquide de surface de la planète.','En Sibérie, je suis le lac le plus profond du monde.']},
+{t:'Littérature',r:'Romain Gary',l:'Joseph Kessel',c:['Né à Vilnius en 1914, j’ai été aviateur puis diplomate.','J’ai été marié à l’actrice Jean Seberg.','J’ai raconté ma mère dans La Promesse de l’aube.','J’ai reçu deux fois le Goncourt, la seconde sous le nom d’Émile Ajar.']},
+{t:'Cinéma',r:'Akira Kurosawa',l:'Yasujirō Ozu',c:['Mon frère aîné gagnait sa vie en commentant des films muets.','J’ai transposé Macbeth et Le Roi Lear dans mon pays.','Mon film La Forteresse cachée a inspiré George Lucas pour Star Wars.','Cinéaste japonais, j’ai réalisé Les Sept Samouraïs.']},
+{t:'Musique',r:'Erik Satie',l:'Claude Debussy',c:['Né à Honfleur en 1866, j’ai été pianiste au cabaret du Chat noir.','J’ai fondé ma propre Église, dont j’étais le seul fidèle.','J’ai composé des Morceaux en forme de poire.','On me doit les Gymnopédies.']},
+{t:'Traité',r:'Le traité de Tordesillas',l:'Le traité d’Utrecht',c:['J’ai été signé en 1494 dans une petite ville de Castille.','Un an avant moi, le pape Alexandre VI avait déjà tracé une première ligne.','C’est en partie grâce à moi que le Brésil parle portugais.','J’ai partagé le Nouveau Monde entre l’Espagne et le Portugal.']},
+{t:'Personnalité',r:'Hedy Lamarr',l:'Marlene Dietrich',c:['Née à Vienne en 1914, j’ai fui un mari marchand d’armes.','J’ai fait scandale en 1933 dans le film Extase.','J’ai joué Dalila pour Cecil B. DeMille.','Star d’Hollywood, j’ai coinventé un système de saut de fréquence, un principe repris par le Bluetooth.']},
+{t:'Mathématiques',r:'Évariste Galois',l:'Niels Abel',c:['J’ai échoué deux fois au concours de Polytechnique.','Républicain agité, j’ai été enfermé à la prison de Sainte-Pélagie.','La veille de ma mort, j’ai résumé mes découvertes dans une lettre à un ami.','Mathématicien français, je suis mort à 20 ans, blessé dans un duel.']}];
+const COL=['#f3c21b','#f5a81c','#f58c1d','#f2701e','#ec531f','#de3a20','#c62420','#a5151f','#7a0d1c','#3a0a14'],
+KEY='sauces-champion-v2',MILK=2;
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}}};
+const fresh=()=>({ph:'home',n:0,res:[],pts:4,lait:1});
+const sv=store.get();
+let D=Array.isArray(sv.D)&&sv.D.length===20?sv.D:structuredClone(DEF),S=Array.isArray(sv.P)&&sv.P.length===10?sv.P:structuredClone(SAUCES),
+O=Object.assign({nom:'',sec:10,son:true},sv.O),
+G=Object.assign(fresh(),sv.G),el=0,last=0,step=-1;
+if(['q','buzz'].includes(G.ph)){G.ph='sauce';if(G.duo){G.lait=1;G.duo=0}}
+if(!sv.D)try{// textes modifiés dans la première version à 10 questions
+const v=JSON.parse(localStorage.getItem('sauces-champion-v1'));if(v?.D?.length===10){for(const[a,b]of[[2,2],[3,5],[4,3],[5,7],[6,4],[8,8],[9,9]]){const{t,r,l,c}=v.D[a];D[b]={t,r,l,c}}O.nom=v.O?.nom||'';O.sec=v.O?.sec||10;O.son=v.O?.son??true}}catch{}
+const save=()=>store.set({D,P:S,O,G}),si=()=>G.n>>1,parSauce=i=>G.res.slice(2*i,2*i+2).reduce((a,b)=>a+b,0);
+// ---------- SONS ----------
+let ac;const note=(f,at=0,d=.18,type='square',v=.09)=>{if(!O.son)return;try{ac??=new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}};
+const SON={top(){note(523);note(784,.12,.3)},tic(){note(1150,0,.05,'sine',.06)},bas(){note(420,0,.16,'triangle',.2)},buzz(){note(196,0,.5,'sawtooth',.14);note(294,0,.5,'sawtooth',.1)},oui(){[523,659,784,1047].forEach((f,i)=>note(f,i*.09,.35))},non(){note(165,0,.35,'sawtooth',.14);note(117,.25,.7,'sawtooth',.14)},sauce(){[196,196,262].forEach((f,i)=>note(f,i*.15,.3,'triangle',.25))},fin(){[523,523,523,698,784,698,784,1047].forEach((f,i)=>note(f,i*.15,.4))}};
+const confetti=n=>{for(let i=0;i<n;i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${Math.random()*100}vw;--x:${Math.random()*200-100}px;background:${['#ff4b1f','#fff3e6','#ffb03a','#d32a14'][i%4]};animation-delay:${Math.random()*.8}s`;document.body.append(b);setTimeout(()=>b.remove(),4200)}};
+// ---------- DESSINS ----------
+const bottle=i=>`<svg viewBox="0 0 80 220" aria-hidden="true"><ellipse cx="40" cy="213" rx="38" ry="6" fill="#0004"/><path d="M28 6q0-5 5-5h14q5 0 5 5v32H28z" fill="${i>7?'#e9e2d6':'#1c1210'}"/><path d="M28 14h24M28 22h24M28 30h24" stroke="#8886" stroke-width="2"/><path d="M30 38h20v28q0 10 12 20 10 8 10 22v92q0 12-12 12H20q-12 0-12-12v-92q0-14 10-22 12-10 12-20z" fill="${COL[i]}"/><path d="M50 38v28q0 10 12 20 10 8 10 22v92q0 12-12 12H50q8-4 8-14v-88q0-14-8-24-6-8-6-18V38z" fill="#0003"/><path d="M8 118h64v66H8z" fill="#fff6e3"/><path d="M8 118h64v7H8zM8 177h64v7H8z" fill="#1c1210"/><path d="M58 118h14v66H58z" fill="#0002"/><text x="40" y="166" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="40" fill="#1c1210">${i+1}</text><path d="M16 110q0-10 8-16" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/><path d="M34 42v20" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>`;
+// ---------- ÉCRANS ----------
+const total=()=>G.res.reduce((a,b)=>a+b,0),nom=()=>O.nom.trim()||'Champion',
+pl=n=>n+(n>1?' points':' point'),
+rang=s=>s>=68?'Champion incendiaire':s>=52?'Grand maître du piment':s>=34?'Palais solide':s>=16?'Langue en feu':'Direction le verre de lait';
+const tower=()=>`<div class="tower">${[4,3,2,1].map(p=>`<div data-p="${p}"><i></i><span>${p}</span></div>`).join('')}</div>`;
+const cartes=(n,rep)=>{const q=D[G.n];return`<div class="q">${tower()}<div class="card"><h3>Question ${G.n+1} sur 20 · ${esc(q.t)}${G.n>9?' · Niveau expert':''}</h3><ol>${q.c.slice(0,n).map(c=>`<li>${esc(c)}</li>`).join('')}</ol><div class="ans">${rep||''}</div></div></div>`};
+const nb=n=>Number(n).toLocaleString('fr-FR');
+// verdict lisible selon les Scoville ; repère : un jalapeño moyen, environ 5 000
+const force=u=>u<=0?'Ne pique pas':u<10000?'Doux':u<45000?'Piquant':u<90000?'Très piquant':u<200000?'Brûlant':u<500000?'Violent':u<1e6?'Extrême':'Infernal',
+repere=u=>u<=0?'Zéro piment, profites-en':u<4000?'Plus doux qu’un jalapeño':u<7500?'Comme un jalapeño':`Environ ${nb(Math.round(u/5000))} fois un jalapeño`;
+const btn=(a,t,go)=>`<button data-a="${a}" ${go?'class="go"':''}>${t}</button>`;
+const duo=()=>{const q=D[G.n],a=[q.r,q.l];if(G.duo===2)a.reverse();return G.duo?`<p style="margin-left:0;font-weight:700">${esc(a[0])}<br>ou ${esc(a[1])} ?</p>`:''};
+const V={
+home:()=>`<div><h1>Sauces pour un champion</h1><p>Dix sauces, vingt questions. Plus tu réponds vite, plus tu marques. À mi‑chemin, tout se corse.</p><div class="row"><label for="nom">Candidat</label><input id="nom" maxlength="24" value="${esc(O.nom)}" placeholder="Son prénom" autocomplete="off">${btn('start','Lancer l’émission',1)}</div></div>`,
+sauce:()=>{const i=si(),b=G.n%2,t=b?'Même sauce, deuxième question. On ne boit pas !':G.n===18?`Dernière sauce, ${esc(nom())}. Aucune pitié.`:G.n===10?`On passe au niveau expert, ${esc(nom())} : les questions deviennent aussi méchantes que les sauces.`:`Sauce ${i+1} sur 10. ${esc(nom())}, à toi de goûter.`;
+return`<div class="sauce">${bottle(i)}<div><h2>${esc(S[i].n)}</h2><p class="compo">${esc(S[i].i)}</p><div class="shu"><b id="shu">${nb(S[i].u)}</b> Scoville</div><div class="force"><b>${force(S[i].u)}</b><span>${repere(S[i].u)}</span></div><div class="heat" role="img" aria-label="Piquant ${i+1} sur 10">${[...Array(10)].map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><p>${t}</p><div class="row">${btn('top',b?'Top !':'C’est avalé. Top !',1)}</div></div></div>`},
+q:()=>cartes(step+1,duo())+`<div class="row">${btn('buzz','Buzzer',1)}${G.lait?btn('lait','Joker verre de lait'):''}</div>`,
+buzz:()=>cartes(step+1,`<div class="big">${esc(nom())}, ta réponse ?</div>${duo()}`)+`<div class="row">${btn('voir','Révéler la réponse',1)}${btn('reprendre','Reprendre le chrono')}</div>`,
+rep:()=>cartes(4,`<div class="big">${esc(D[G.n].r)}</div>`)+`<div class="row">${G.pts?btn('oui',`Bonne réponse, +${G.pts}`,1)+btn('non','Raté'):btn('non','Temps écoulé, continuer',1)}</div>`,
+res:()=>{const r=G.res[G.n];return`<div><div class="big pts">${r?'+'+r:'0'}</div><h2>${r===4?'Du premier coup !':r?'Bonne réponse !':'Il ne reste que la brûlure'}</h2><p>${esc(nom())} a ${pl(total())} sur ${4*(G.n+1)}.</p><div class="row">${btn('next',G.n===19?'Voir le verdict':G.n%2?'Sauce suivante':'Question suivante',1)}${btn('corriger','Corriger le verdict')}</div></div>`},
+fin:()=>`<div><h2>${esc(nom())}</h2><div class="big pts" style="font-size:clamp(80px,15vw,180px)!important">${total()}/80</div><h2>${rang(total())}</h2><div class="recap">${S.map((d,i)=>`<div><span class="big">${parSauce(i)}/8</span>${esc(d.n)}<br>${nb(d.u)} Scoville</div>`).join('')}</div><div class="row">${btn('reset','Rejouer',1)}</div></div>`};
+const paint=()=>{const cur=4-Math.floor(el/O.sec);document.querySelectorAll('.tower div').forEach(d=>{const p=+d.dataset.p,live=G.ph!=='rep'||G.pts>0;d.className=p===cur&&live?'cur':p>cur?'gone':'';d.firstChild.style.transform=`scaleY(${p<cur?0:p>cur?0:1-(el%O.sec)/O.sec})`})};
+const draw=()=>{$('app').className=['home','fin'].includes(G.ph)?G.ph:'';
+$('score').textContent=G.ph==='home'?'':`${nom()} : ${pl(total())}`;
+$('son').textContent=O.son?'Couper le son':'Activer le son';
+$('m').innerHTML=V[G.ph]();
+$('rail').innerHTML=S.map((_,i)=>`<div class="${i<si()?'done':i===si()?'now':''}">${bottle(i)}<span>${G.res[2*i]===undefined?'':'+'+parSauce(i)}</span></div>`).join('');
+if(['q','buzz','rep'].includes(G.ph))paint();
+if(G.ph!=='home')$('m').querySelector('.go')?.focus({preventScroll:true});save()};
+let raf;const compteur=u=>{cancelAnimationFrame(raf);const e=$('shu'),t0=performance.now();if(!e||!u||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const f=t=>{const k=Math.min(Math.max(t-t0,0)/1400,1);e.textContent=nb(Math.round(u*(1-(1-k)**3)));if(k<1&&e.isConnected)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+const go=p=>{if(p!=='fin')document.querySelectorAll('.bit').forEach(b=>p!=='res'&&b.remove());G.ph=p;draw();if(p==='sauce'&&G.n%2===0)compteur(S[si()].u)};
+// ---------- CHRONO ----------
+let sec=0;
+setInterval(()=>{const now=performance.now(),dt=Math.min((now-last)/1000,1);last=now;
+if(G.ph!=='q'||$('dlg').open)return;el+=dt;
+if(el>=4*O.sec){el=4*O.sec-.001;step=3;G.pts=0;SON.non();return go('rep')}
+const s=Math.floor(el/O.sec);if(s!==step){step=s;SON.bas();draw()}
+else{const t=Math.floor(el);if(t!==sec){sec=t;SON.tic()}paint()}},60);
+const A={
+start(){G=fresh();SON.sauce();go('sauce')},
+top(){el=0;step=0;sec=0;G.duo=0;last=performance.now();SON.top();go('q')},
+buzz(){SON.buzz();const p=4-step;G.pts=G.duo?Math.min(p,MILK):p;go('buzz')},
+reprendre(){last=performance.now();go('q')},
+lait(){G.lait=0;G.duo=Math.random()<.5?1:2;SON.top();draw()},
+voir(){go('rep')},
+oui(){G.res[G.n]=G.pts;SON.oui();confetti(G.pts*14);go('res')},
+non(){G.res[G.n]=0;if(G.pts)SON.non();go('res')},
+corriger(){G.res.length=G.n;if(!G.pts)G.pts=1;go('rep')},
+next(){if(G.n<19){G.n++;G.duo=0;SON.sauce();go('sauce')}else{SON.fin();confetti(60);go('fin')}},
+reset(){G=fresh();draw()}};
+$('m').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;A[b.dataset.a]?.()});
+$('m').addEventListener('input',e=>{if(e.target.id==='nom'){O.nom=e.target.value;save()}});
+$('m').addEventListener('keydown',e=>{if(e.target.id==='nom'&&e.key==='Enter')A.start()});
+addEventListener('keydown',e=>{if(e.code!=='Space'||$('dlg').open)return;if(e.repeat){e.preventDefault();return}if(document.activeElement===document.body&&G.ph!=='home'){e.preventDefault();$('m').querySelector('.go')?.click()}});
+$('son').onclick=()=>{O.son=!O.son;$('son').textContent=O.son?'Couper le son':'Activer le son';save()};
+$('plein').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():root.requestFullscreen?.();p?.catch(()=>{})};
+if(!document.fullscreenEnabled)$('plein').hidden=true;
+// ---------- RÉGLAGES ----------
+const champ=(id,lab,v,ta)=>`<label for="${id}">${lab}</label>${ta?`<textarea id="${id}" rows="2">${esc(v)}</textarea>`:`<input id="${id}" value="${esc(v)}">`}`;
+const editor=()=>{$('dlg').innerHTML=`<h2>Réglages</h2><p>Les réponses sont visibles ici : à ouvrir loin du candidat. Tout est enregistré dans ce navigateur, au fil de la frappe.</p>
+<label for="sec">Secondes par indice</label><select id="sec">${[6,8,10,12,15,20].map(s=>`<option ${s===O.sec?'selected':''}>${s}</option>`).join('')}</select><br>
+<details><summary>Les 10 sauces</summary>${S.map((v,i)=>`<h3>Sauce ${i+1}</h3>`+champ(`s-${i}-n`,'Nom',v.n)+champ(`s-${i}-i`,'Composition',v.i)+champ(`s-${i}-u`,'Scoville',v.u)).join('')}</details>
+${D.map((q,i)=>`<details><summary>Question ${i+1}. ${esc(q.t)}</summary>${champ(`e-${i}-t`,'Thème',q.t)}${q.c.map((c,k)=>champ(`e-${i}-c${k}`,`Indice à ${pl(4-k)}`,c,1)).join('')}${champ(`e-${i}-r`,'Réponse',q.r)}${champ(`e-${i}-l`,'Fausse réponse pour le joker',q.l)}</details>`).join('')}
+<div class="row"><button id="ferme">Revenir au plateau</button><button id="copie">Copier les textes</button><button id="defaut">Remettre les textes d’origine</button><button id="zero">Recommencer la partie</button></div>`;
+$('ferme').onclick=()=>$('dlg').close();
+$('copie').onclick=e=>{const b=e.target;navigator.clipboard.writeText(JSON.stringify({sauces:S,questions:D},null,1)).then(()=>b.textContent='Textes copiés',()=>b.textContent='Copie refusée par le navigateur')};
+const sure=(id,f)=>$(id).onclick=e=>{if(e.target.dataset.ok)f();else{e.target.dataset.ok=1;e.target.textContent='Cliquer encore pour confirmer'}};
+sure('defaut',()=>{D=structuredClone(DEF);S=structuredClone(SAUCES);save();editor()});sure('zero',()=>{G=fresh();$('dlg').close()})};
+$('dlg').addEventListener('input',e=>{const{id,value:v}=e.target;if(id==='sec'){el=el/O.sec*+v;O.sec=+v}else{const[z,i,k]=id.split('-');if(z==='s')S[i][k]=k==='u'?+v.replace(/\D/g,''):v;else if(k[0]==='c')D[i].c[k[1]]=v;else D[i][k]=v}save()});
+$('dlg').addEventListener('close',()=>{last=performance.now();draw()});
+$('reg').onclick=()=>{editor();$('dlg').showModal()};
+if(G.ph==='rep'){step=3;el=(4-(G.pts||1))*O.sec}
+draw();
+}
+</script></body></html>
